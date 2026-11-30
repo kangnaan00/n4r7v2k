@@ -1,0 +1,239 @@
+<title>앰플레이그라운드 촬영일정</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --surface2: #f0efeb;
+    --border: #e3e1dc;
+    --fg: #1a1916;
+    --fg2: #5c5a55;
+    --fg3: #9a9893;
+    --accent: #2a6ec8;
+    --green: #2a8a55;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161513; --surface: #201e1b; --surface2: #2a2824;
+      --border: #383530; --fg: #f0ede8; --fg2: #a5a29c; --fg3: #68665f;
+      --accent: #5b96e8; --green: #45b374;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161513; --surface: #201e1b; --surface2: #2a2824;
+    --border: #383530; --fg: #f0ede8; --fg2: #a5a29c; --fg3: #68665f;
+    --accent: #5b96e8; --green: #45b374;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+    margin: 0;
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+  }
+  .page {
+    max-width: 640px; margin: 0 auto;
+    padding-top: 32px; padding-bottom: 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .title { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
+  .subtitle { font-size: 13px; color: var(--fg3); margin-bottom: 20px; }
+
+  .tabs {
+    display: flex; gap: 4px; margin-bottom: 20px;
+    background: var(--surface2); border-radius: 10px; padding: 4px;
+    border: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1; min-width: fit-content; padding: 8px 12px; border: none; border-radius: 7px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    background: transparent; color: var(--fg3); transition: all 0.15s;
+    font-family: inherit; white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--surface); color: var(--fg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead tr { background: var(--surface2); border-bottom: 1px solid var(--border); }
+  thead th {
+    padding: 10px 16px; text-align: left;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--fg3); white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  td { padding: 13px 16px; vertical-align: middle; }
+
+  .name { font-weight: 600; color: var(--fg); display: block; }
+  .nick { font-size: 11px; color: var(--fg3); display: block; margin-top: 1px; }
+  .ig-link { display: inline-block; font-size: 11px; color: var(--accent); text-decoration: none; margin-top: 2px; opacity: 0.8; }
+  .ig-link:hover { opacity: 1; }
+
+  .date-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .date-row { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dot-s { background: var(--accent); }
+  .dot-u { background: var(--green); }
+  .dlabel { font-size: 10px; color: var(--fg3); width: 26px; }
+  .dval { font-weight: 500; color: var(--fg); }
+
+  .count {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--surface2); color: var(--fg3);
+    margin-left: 6px; vertical-align: middle;
+  }
+</style>
+
+<div class="page">
+  <h1 class="title">앰플레이그라운드 촬영일정</h1>
+  <div class="subtitle">2026년 12월</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('gwangju')">광주점</button>
+    <button class="tab-btn" onclick="switchTab('daegu')">대구점</button>
+    <button class="tab-btn" onclick="switchTab('ansan')">안산점</button>
+    <button class="tab-btn" onclick="switchTab('anseong')">안성점</button>
+    <button class="tab-btn" onclick="switchTab('seongsu')">서울성수점</button>
+    <button class="tab-btn" onclick="switchTab('hongdae')">서울홍대점</button>
+    <button class="tab-btn" onclick="switchTab('myeongdong')">명동센트럴</button>
+    <button class="tab-btn" onclick="switchTab('konkuk')">건대점</button>
+  </div>
+
+  <!-- 광주점 -->
+  <div class="tab-panel active" id="tab-gwangju">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">jollypong_o.o</span><a class="ig-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.4</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+        <tr><td><span class="name">adele_1017</span><a class="ig-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.5</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.1</span></div></div></td></tr>
+        <tr><td><span class="name">gyun_foodstory</span><a class="ig-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.7</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">minggeurae</span><a class="ig-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.9</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.16</span></div></div></td></tr>
+        <tr><td><span class="name">ruyuan_food</span><a class="ig-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.12</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.15</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 대구점 -->
+  <div class="tab-panel" id="tab-daegu">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">jijunghappy</span><span class="nick">파코소통</span><a class="ig-link" href="https://www.instagram.com/jijunghappy/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.2</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.4</span></div></div></td></tr>
+        <tr><td><span class="name">hyozero_919</span><a class="ig-link" href="https://www.instagram.com/hyozero_919/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.2</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+        <tr><td><span class="name">daegu_archive_</span><span class="nick">다즐피플</span><a class="ig-link" href="https://www.instagram.com/daegu_archive_/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.3</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">m.m_jyori</span><a class="ig-link" href="https://www.instagram.com/m.m_jyori/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.3</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.7</span></div></div></td></tr>
+        <tr><td><span class="name">yoon.min.ga.0513</span><a class="ig-link" href="https://www.instagram.com/yoon.min.ga.0513/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.3</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.12</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 안산점 -->
+  <div class="tab-panel" id="tab-ansan">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">silvery_ooo</span><a class="ig-link" href="https://www.instagram.com/silvery_ooo/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.1</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.4</span></div></div></td></tr>
+        <tr><td><span class="name">muk_selin</span><a class="ig-link" href="https://www.instagram.com/muk_selin" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.1</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.3</span></div></div></td></tr>
+        <tr><td><span class="name">opetion_h</span><a class="ig-link" href="https://www.instagram.com/opetion_h/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.2</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">sieer.mag</span><a class="ig-link" href="https://www.instagram.com/sieer.mag/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.4</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.1</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 안성점 -->
+  <div class="tab-panel" id="tab-anseong">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">woonimong</span><a class="ig-link" href="https://www.instagram.com/woonimong" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.1</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.4</span></div></div></td></tr>
+        <tr><td><span class="name">due.foodie</span><a class="ig-link" href="https://www.instagram.com/due.foodie/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.1</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+        <tr><td><span class="name">rorocouple_trip</span><a class="ig-link" href="https://www.instagram.com/rorocouple_trip/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.3</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.7</span></div></div></td></tr>
+        <tr><td><span class="name">chocomi_travel</span><a class="ig-link" href="https://www.instagram.com/chocomi_travel" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.6</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.8</span></div></div></td></tr>
+        <tr><td><span class="name">hhh___j_y</span><a class="ig-link" href="https://www.instagram.com/hhh___j_y/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.6</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.1</span></div></div></td></tr>
+        <tr><td><span class="name">zzin.foodie</span><a class="ig-link" href="https://www.instagram.com/zzin.foodie/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.11</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.12</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 서울성수점 -->
+  <div class="tab-panel" id="tab-seongsu">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">someda._.ily</span><a class="ig-link" href="https://www.instagram.com/someda._.ily/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.2</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.5</span></div></div></td></tr>
+        <tr><td><span class="name">juy.note</span><a class="ig-link" href="https://www.instagram.com/juy.note/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.2</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.5</span></div></div></td></tr>
+        <tr><td><span class="name">99_juback</span><a class="ig-link" href="https://www.instagram.com/99_juback/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.4</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.7</span></div></div></td></tr>
+        <tr><td><span class="name">thu__ravel</span><a class="ig-link" href="https://www.instagram.com/thu__ravel/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.5</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+        <tr><td><span class="name">travel_chloee</span><a class="ig-link" href="https://www.instagram.com/travel_chloee/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.5</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">j_o_o_sy</span><a class="ig-link" href="https://www.instagram.com/j_o_o_sy/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.7</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">gamsung_queen</span><a class="ig-link" href="https://www.instagram.com/gamsung_queen/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.10</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.12</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 서울홍대점 -->
+  <div class="tab-panel" id="tab-hongdae">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">hid_zip</span><a class="ig-link" href="https://www.instagram.com/hid_zip/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.4</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.12</span></div></div></td></tr>
+        <tr><td><span class="name">mogura_gram</span><a class="ig-link" href="https://www.instagram.com/mogura_gram/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.5</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">ha.liday</span><a class="ig-link" href="https://www.instagram.com/ha.liday/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.7</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">yuura_ii</span><a class="ig-link" href="https://www.instagram.com/yuura_ii/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.9</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 명동센트럴 -->
+  <div class="tab-panel" id="tab-myeongdong">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">themukeou</span><a class="ig-link" href="https://www.instagram.com/themukeou/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.1</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">muk_mukji</span><a class="ig-link" href="https://www.instagram.com/muk_mukji/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.1</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.4</span></div></div></td></tr>
+        <tr><td><span class="name">optatum_somnium</span><a class="ig-link" href="https://www.instagram.com/reel/DdjFhXoTqBX/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.3</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">muk_bi</span><a class="ig-link" href="https://www.instagram.com/muk_bi/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.4</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.9</span></div></div></td></tr>
+        <tr><td><span class="name">namuriki</span><a class="ig-link" href="https://www.instagram.com/namuriki" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.7</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 건대점 -->
+  <div class="tab-panel" id="tab-konkuk">
+    <div class="table-wrap"><table>
+      <thead><tr><th>아이디</th><th>일정</th></tr></thead>
+      <tbody>
+        <tr><td><span class="name">popup_dangni</span><a class="ig-link" href="https://www.instagram.com/popup_dangni/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.2</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.5</span></div></div></td></tr>
+        <tr><td><span class="name">ye._.bbiiii</span><a class="ig-link" href="https://www.instagram.com/reel/DZemGS1ybwH/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.2</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+        <tr><td><span class="name">jjupteacher_k</span><a class="ig-link" href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.7</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.10</span></div></div></td></tr>
+        <tr><td><span class="name">_foodmoa_</span><a class="ig-link" href="https://www.instagram.com/_foodmoa_/reels/" target="_blank">Instagram ↗</a></td><td><div class="date-wrap"><div class="date-row"><span class="dot dot-s"></span><span class="dlabel">촬영</span><span class="dval">12.11</span></div><div class="date-row"><span class="dot dot-u"></span><span class="dlabel">업로드</span><span class="dval">12.13</span></div></div></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id) {
+  const ids = ['gwangju','daegu','ansan','anseong','seongsu','hongdae','myeongdong','konkuk'];
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', ids[i] === id);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-' + id);
+  });
+}
+</script>
