@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무드 망원점 캠페인 결과</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --surface: #ffffff; --surface2: #f0efeb;
+    --border: #e3e1dc; --fg: #1a1916; --fg2: #5c5a55; --fg3: #9a9893;
+    --accent: #2a6ec8; --green: #2a8a55;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161513; --surface: #201e1b; --surface2: #2a2824;
+      --border: #383530; --fg: #f0ede8; --fg2: #a5a29c; --fg3: #68665f;
+      --accent: #5b96e8; --green: #45b374;
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); margin: 0;
+    font-family: 'Apple SD Gothic Neo', -apple-system, 'Noto Sans KR', sans-serif; }
+  .page { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
+  .title { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
+  .subtitle { font-size: 13px; color: var(--fg3); margin-bottom: 24px; }
+
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead tr { background: var(--surface2); border-bottom: 1px solid var(--border); }
+  thead th { padding: 10px 16px; text-align: left;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--fg3); white-space: nowrap; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  td { padding: 13px 16px; vertical-align: middle; }
+
+  .name { font-weight: 600; color: var(--fg); display: block; }
+  .ig-link { display: inline-block; font-size: 11px; color: var(--accent);
+    text-decoration: none; margin-top: 2px; opacity: 0.8; }
+  .ig-link:hover { opacity: 1; }
+
+  .num { font-weight: 600; }
+  .stat-row { display: flex; gap: 16px; }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-label { font-size: 10px; color: var(--fg3); }
+  .stat-val { font-size: 14px; font-weight: 600; color: var(--fg); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="title">무드 망원점</h1>
+  <div class="subtitle">캠페인 결과</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>아이디</th>
+          <th>조회수</th>
+          <th>공유+저장</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="name">anotherdoor_travel</span>
+            <a class="ig-link" href="https://www.instagram.com/reel/DgXeIoJBKu6/" target="_blank">Instagram ↗</a>
+          </td>
+          <td><div class="stat-val">1.6만</div></td>
+          <td><div class="stat-val">199</div><div class="stat-label">공유 10 + 저장 189</div></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="name">jin_in_place</span>
+            <a class="ig-link" href="https://www.instagram.com/reel/DgXPBm1zFlZ/" target="_blank">Instagram ↗</a>
+          </td>
+          <td><div class="stat-val">5,511</div></td>
+          <td><div class="stat-val">75</div><div class="stat-label">공유 3 + 저장 72</div></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="name">rozy.road</span>
+            <a class="ig-link" href="https://www.instagram.com/reel/DgPQa1ox4QC/" target="_blank">Instagram ↗</a>
+          </td>
+          <td><div class="stat-val">1.2만</div></td>
+          <td><div class="stat-val">47</div><div class="stat-label">공유 0 + 저장 47</div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
